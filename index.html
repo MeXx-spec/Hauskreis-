@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unser Hauskreis</title>
+<meta name="theme-color" content="#24466e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f7fb,#0e1520);--paper:light-dark(#fff,#17202c);--ink:light-dark(#1b2431,#e8eef6);--mute:light-dark(#5a6677,#98a6b8);--line:light-dark(#dde4ee,#283445);--wine:light-dark(#24466e,#14263d);--wine2:light-dark(#2d64a3,#8db8ea);--onwine:light-dark(#fff,#0b1626);--sage:light-dark(#2f7a55,#86d0a8);--sagebg:light-dark(#e9f6ef,#13281d);--gold:#f2a65e;--goldink:light-dark(#9a5214,#f5bd8a);--goldbg:light-dark(#fdf1e4,#2b2016)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Source Sans 3",system-ui,sans-serif;overflow-x:clip;padding-bottom:110px}
+h1,h2,h3{font-family:Spectral,Georgia,serif;font-weight:600;line-height:1.1;text-wrap:balance;margin:0}
+button,input,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer;min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);padding:0 16px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.wrap{max-width:680px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.top{background:var(--wine);color:#fff;padding:30px 0 24px;position:relative;overflow:hidden}
+.top::after{content:"";position:absolute;right:max(7vw,22px);top:0;width:16px;height:74px;background:var(--gold);clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%)}
+.top h1{font-size:clamp(32px,7vw,44px);padding-right:40px}
+.top p{margin:8px 0 0;opacity:.88;max-width:44ch;font-size:16px}
+
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:4px;gap:4px}
+.seg button{border:0;background:none;min-height:44px;border-radius:10px;color:var(--mute);padding:0 8px}
+.seg button[aria-selected=true]{background:var(--wine2);color:var(--onwine)}
+.chips{display:flex;gap:8px;margin-top:10px}
+.chips button{min-height:40px;border-radius:20px;padding:0 16px;font-size:15px;color:var(--mute)}
+.chips button[aria-pressed=true]{border-color:var(--ink);color:var(--ink)}
+.chips .n{font-weight:400;opacity:.75}
+.search{margin-top:10px;width:100%;min-height:44px;border:1.5px solid var(--line);background:var(--paper);border-radius:12px;padding:8px 12px}
+.note{margin:12px 0 0;padding:10px 14px;border-radius:12px;background:var(--goldbg);font-size:15px}
+
+main{padding-top:16px}
+.card{background:var(--paper);border:1.5px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px;animation:in .25s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.head{display:flex;gap:8px;align-items:flex-start;justify-content:space-between}
+.card h3{font-size:22px;padding-top:4px}
+.icon{min-height:44px;width:44px;padding:0;border:0;background:none;color:var(--mute);margin:-6px -8px 0 0}
+.txt{margin:8px 0 6px;white-space:pre-wrap;overflow-wrap:anywhere}
+.meta{font-size:14px;color:var(--mute)}
+.ans{background:var(--sagebg);border-radius:12px;padding:12px 14px;margin-top:12px}
+.ans strong{color:var(--sage);display:flex;align-items:center;gap:6px;font-size:15px}
+.ans p,.use p{margin:6px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.ans .meta{margin-top:6px}
+.cbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.cbtns.one{grid-template-columns:1fr}
+.pray[aria-pressed=true]{border-color:var(--gold);background:var(--goldbg)}
+.ok{border-color:var(--sage);color:var(--sage)}
+.beter{font-size:14px;color:var(--mute);margin-top:10px}
+.date{color:var(--wine2);font-weight:700;font-size:15px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-top:8px}
+.badge{background:var(--goldbg);color:var(--goldink);border-radius:20px;padding:1px 10px;font-size:13px}
+.lbl{font-size:13px;font-weight:700;color:var(--mute);margin-top:14px}
+.lbl+.txt{margin-top:2px}
+.clamp{display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden}
+.use{background:var(--goldbg);border-radius:12px;padding:12px 14px;margin-top:12px}
+.use strong{color:var(--goldink);font-size:15px}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+.link{border:0;background:none;color:var(--mute);text-decoration:underline;padding:0 4px;min-height:40px;font-weight:600}
+.empty{text-align:center;color:var(--mute);padding:48px 12px}
+.empty h3{color:var(--ink);font-size:22px;margin-bottom:6px}
+.empty button{margin-top:16px}
+.prim{background:var(--wine2);border-color:var(--wine2);color:var(--onwine)}
+.fab{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:8;min-height:56px;border-radius:28px;padding:0 22px;box-shadow:0 10px 26px -8px rgba(20,45,80,.55);font-size:17px}
+footer{color:var(--mute);font-size:14px;text-align:center;padding:24px 16px}
+
+.sheet{position:fixed;inset:0;z-index:20;background:rgba(8,18,32,.55);display:flex;align-items:flex-end;justify-content:center;animation:fade .2s ease}
+@keyframes fade{from{opacity:0}}
+.panel{background:var(--paper);width:100%;max-width:560px;border-radius:22px 22px 0 0;padding:22px 18px calc(18px + env(safe-area-inset-bottom));max-height:92vh;overflow-y:auto;animation:up .25s ease}
+@keyframes up{from{transform:translateY(30px)}}
+@media(min-width:640px){.sheet{align-items:center}.panel{border-radius:22px}}
+.panel h2{font-size:26px;margin-bottom:4px}
+.panel .sub{color:var(--mute);margin:0 0 12px}
+.panel label{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
+.panel input,.panel textarea{width:100%;border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:12px;min-height:48px}
+.panel textarea{min-height:110px;resize:vertical}
+.panel .hint{font-weight:400;color:var(--mute)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.sacts{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap;align-items:center}
+.sacts .sp{flex:1}
+.danger{color:#b3261e}
+.danger.sure{background:#b3261e;color:#fff;text-decoration:none;padding:0 14px}
+.welcome{position:fixed;inset:0;z-index:40;background:var(--wine);display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto}
+.welcome .panel{border-radius:22px;max-width:420px;animation:none}
+.welcome h2{font-size:30px}
+.werr{color:#c62828;font-weight:600;margin:12px 0 0}
+.wbtn{width:100%;margin-top:18px}
+.me{margin:0 0 8px}
+.toast{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:30;background:var(--ink);color:var(--bg);border-radius:12px;padding:12px 18px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.3);width:max-content;max-width:calc(100vw - 32px);text-align:center}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <h1>Unser Hauskreis</h1>
+  <p id="lead">Gemeinsam beten und festhalten, wie Gott geantwortet hat.</p>
+</div></header>
+
+<nav class="bar"><div class="wrap">
+  <div class="seg" role="tablist" aria-label="Bereich">
+    <button type="button" role="tab" data-v="gebet" aria-selected="true">Gebetsanliegen</button>
+    <button type="button" role="tab" data-v="abende" aria-selected="false">Hauskreis-Abende</button>
+  </div>
+  <div class="chips" id="chips">
+    <button type="button" data-t="offen" aria-pressed="true">Offen <span class="n" id="nOffen"></span></button>
+    <button type="button" data-t="erhoert" aria-pressed="false">Erhört <span class="n" id="nErh"></span></button>
+  </div>
+  <input class="search" id="q" type="search" placeholder="Suchen …" aria-label="Durchsuchen" hidden>
+</div></nav>
+
+<main class="wrap">
+  <p class="note" id="note" hidden></p>
+  <div id="list"><p class="empty">Wird geladen …</p></div>
+</main>
+<footer><p class="me">Du bist als <b id="meName"></b> dabei · <button type="button" class="link" id="chgName">Name ändern</button></p>„Sorget nichts! sondern in allen Dingen lasset eure Bitten im Gebet und Flehen mit Danksagung vor Gott kund werden.“ – Philipper 4,6 (Luther 1912)</footer>
+<button type="button" class="prim fab" id="fab"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span id="fabT">Neues Anliegen</span></button>
+
+<div class="sheet" id="sheet" hidden><form class="panel" id="sForm" role="dialog" aria-modal="true"></form></div>
+<div class="welcome" id="welcome" hidden><form class="panel" id="wForm">
+  <h2>Willkommen!</h2>
+  <p class="sub">Diese Seite ist nur für unseren Hauskreis. Gib einmal deinen Namen und den Freischaltcode ein – dein Gerät merkt sich beides.</p>
+  <label for="wName">Dein Name</label><input id="wName" required maxlength="40" autocomplete="given-name" placeholder="z. B. Lukas">
+  <label for="wPin">Freischaltcode</label><input id="wPin" required autocomplete="off" autocapitalize="off" placeholder="Code vom Hauskreis">
+  <p class="werr" id="wErr" hidden></p>
+  <button class="prim wbtn" type="submit" id="wBtn">Los geht’s</button>
+</form></div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const ICON={check:'<svg class="i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',edit:'<svg class="i" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4z"/></svg>'};
+const rtf=new Intl.RelativeTimeFormat('de',{numeric:'auto'});
+const day=t=>{const d=new Date(t);d.setHours(0,0,0,0);return d.getTime()};
+const when=t=>{if(!t)return'';const d=Math.round((day(t)-day(Date.now()))/864e5);if(d>-7&&d<=0)return rtf.format(d,'day');const y=new Date(t).getFullYear()!==new Date().getFullYear();return 'am '+new Date(t).toLocaleDateString('de-DE',{day:'numeric',month:'long',year:y?'numeric':undefined})};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const parseD=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s||''));return m?new Date(+m[1],m[2]-1,+m[3]):null};
+const longD=s=>{const d=parseD(s);return d?d.toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):''};
+const newId=()=>(Date.now().toString(36)+Math.random().toString(36).slice(2,9)).slice(0,20);
+const ls={get:k=>{try{return localStorage.getItem(k)||''}catch(e){return''}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+
+let me=ls.get('hk-geraet');if(!/^[a-z0-9]{6,40}$/.test(me)){me=newId();ls.set('hk-geraet',me)}
+let pin=ls.get('hk-pin'),name=ls.get('hk-name');
+let lastErr='';
+let view=location.hash==='#abende'?'abende':'gebet',tab='offen',sheet=null,toastT=null,loaded=false,busy=false;
+const data={anliegen:[],treffen:[]},open=new Set();
+
+function note(t){$('#note').textContent=t||'';$('#note').hidden=!t}
+function toast(t){$('#toast').textContent=t;$('#toast').hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>$('#toast').hidden=true,2600)}
+const who=(dev,n)=>dev&&dev===me?'dir':(n||'');
+
+async function api(method,body){
+  const r=await fetch('/api/data',{method,headers:{'Content-Type':'application/json','x-pin':pin},body:body?JSON.stringify(body):undefined,cache:'no-store'});
+  const j=await r.json().catch(()=>({}));
+  if(r.status===401){showWelcome('Der Freischaltcode stimmt nicht. Bitte nochmal eingeben.');const e=new Error('pin');e.code='pin';throw e}
+  if(!r.ok){const e=new Error(j.error||'fehler');e.code=j.error;throw e}
+  return j;
+}
+async function load(){
+  if(busy)return false;busy=true;let ok=false;
+  try{const j=await api('GET');data.anliegen=j.anliegen||[];data.treffen=j.treffen||[];loaded=true;ok=true;note('');render()}
+  catch(e){lastErr=e.code||'net';if(e.code==='nodb')note('Die Datenbank ist noch nicht verbunden.');else if(e.code==='nopin')note('Der Freischaltcode ist noch nicht eingerichtet (HAUSKREIS_PIN in Vercel).');else if(e.code!=='pin')note('Keine Verbindung. Prüfe dein Internet – es wird gleich erneut versucht.')}
+  busy=false;return ok;
+}
+function showWelcome(err){
+  const w=$('#welcome');
+  if(w.hidden){$('#wName').value=name;$('#wPin').value=err?'':pin;w.hidden=false;document.body.style.overflow='hidden';setTimeout(()=>$(name?'#wPin':'#wName').focus(),60)}
+  $('#wErr').textContent=err||'';$('#wErr').hidden=!err;
+}
+$('#wForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const n=$('#wName').value.trim(),p=$('#wPin').value.trim();if(!n||!p)return;
+  const b=$('#wBtn');b.disabled=true;b.textContent='Prüfe …';
+  name=n;pin=p;ls.set('hk-name',name);
+  const ok=await load();
+  b.disabled=false;b.textContent='Los geht’s';
+  if(ok){ls.set('hk-pin',pin);$('#welcome').hidden=true;document.body.style.overflow='';$('#meName').textContent=name;toast('Schön, dass du da bist, '+name+'!')}
+  else if(lastErr==='nopin')showWelcome('Der Freischaltcode ist noch nicht eingerichtet. Sag dem Admin Bescheid.');
+  else if(lastErr!=='pin')showWelcome('Keine Verbindung. Prüfe dein Internet.');
+});
+$('#chgName').addEventListener('click',()=>showWelcome());
+async function save(k,id,patch,extra){
+  try{const j=await api('POST',{k,id,patch,...extra});const a=data[k],x=a.findIndex(i=>i.id===id);if(x<0)a.push(j.item);else a[x]=j.item;render();return true}
+  catch(e){if(e.code!=='pin')toast('Speichern ging nicht. Bitte nochmal versuchen.');return false}
+}
+async function del(k,id){
+  try{await api('DELETE',{k,id});data[k]=data[k].filter(i=>i.id!==id);render();toast('Gelöscht.')}
+  catch(e){if(e.code!=='pin')toast('Löschen ging nicht.')}
+}
+
+function render(){
+  const g=view==='gebet';
+  document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===view));
+  $('#chips').hidden=!g;
+  $('#lead').textContent=g?'Gemeinsam beten und festhalten, wie Gott geantwortet hat.':'Was wir gelesen haben – und wie wir es im Alltag leben wollen.';
+  $('#fabT').textContent=g?'Neues Anliegen':'Abend eintragen';
+  $('#q').hidden=data[g?'anliegen':'treffen'].length<6;
+  const q=$('#q').hidden?'':$('#q').value.trim().toLowerCase();
+  if(!loaded){$('#list').innerHTML='<p class="empty">Wird geladen …</p>';return}
+  g?renderGebet(q):renderAbende(q);
+}
+
+function renderGebet(q){
+  const offen=data.anliegen.filter(i=>!i.erledigt),erh=data.anliegen.filter(i=>i.erledigt);
+  $('#nOffen').textContent=offen.length;$('#nErh').textContent=erh.length;
+  document.querySelectorAll('#chips button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===tab));
+  let list=tab==='offen'?offen:erh;
+  if(q)list=list.filter(i=>[i.fuer,i.text,i.erhoerung,i.autorName].join(' ').toLowerCase().includes(q));
+  list=list.slice().sort((a,b)=>tab==='erhoert'?(b.erledigtAm||0)-(a.erledigtAm||0):(b.erstellt||0)-(a.erstellt||0));
+  if(!list.length){
+    $('#list').innerHTML=q?'<div class="empty"><h3>Nichts gefunden</h3>Versuch ein anderes Suchwort.</div>':tab==='offen'
+      ?'<div class="empty"><h3>Keine offenen Anliegen</h3>Was liegt dir auf dem Herzen? Trag es ein, dann können alle mitbeten.<br><button type="button" class="prim" data-a="new">Anliegen eintragen</button></div>'
+      :'<div class="empty"><h3>Noch keine Erhörungen</h3>Wenn Gott ein Gebet beantwortet hat, tippt bei dem Anliegen auf „Erhört“. Es erscheint dann hier.</div>';
+    return}
+  $('#list').innerHTML=list.map(i=>{
+    const beter=Array.isArray(i.beter)?i.beter:[],n=beter.length,mit=beter.includes(me);
+    const v=who(i.geraet,i.autorName),ab=who(i.abgehaktGeraet,i.abgehaktName);
+    const bt=!n?'':mit?(n===1?'Du betest mit.':`Du und ${n===2?'eine weitere Person':(n-1)+' weitere'} beten mit.`):(n===1?'1 Person betet mit.':n+' Personen beten mit.');
+    return `<article class="card" data-k="anliegen" data-id="${esc(i.id)}">
+      <div class="head"><h3>${esc(i.fuer)}</h3><button type="button" class="icon" data-a="edit" aria-label="Anliegen bearbeiten">${ICON.edit}</button></div>
+      <p class="txt">${esc(i.text)}</p>
+      <div class="meta">Eingetragen ${v?'von '+esc(v)+' ':''}${when(i.erstellt)}</div>
+      ${i.erledigt?`<div class="ans"><strong>${ICON.check}Erhört ${when(i.erledigtAm)}</strong>${i.erhoerung?`<p>${esc(i.erhoerung)}</p>`:''}${ab?`<div class="meta">Abgehakt von ${esc(ab)}</div>`:''}</div>
+        <div class="cbtns one"><button type="button" data-a="erh">Erhörung bearbeiten</button></div>`
+      :`<div class="cbtns"><button type="button" class="pray" data-a="pray" aria-pressed="${mit}">${mit?ICON.check:''}Ich bete mit</button>
+        <button type="button" class="ok" data-a="erh">${ICON.check}Erhört</button></div>
+        ${bt?`<div class="beter">${bt}</div>`:''}`}
+    </article>`}).join('');
+}
+
+function renderAbende(q){
+  let list=data.treffen.slice();
+  if(q)list=list.filter(i=>[i.von,i.bis,i.zusammenfassung,i.alltag,i.autorName,longD(i.datum)].join(' ').toLowerCase().includes(q));
+  list.sort((a,b)=>String(b.datum||'').localeCompare(String(a.datum||''))||(b.erstellt||0)-(a.erstellt||0));
+  if(!list.length){
+    $('#list').innerHTML=q?'<div class="empty"><h3>Nichts gefunden</h3>Versuch ein anderes Suchwort.</div>'
+      :'<div class="empty"><h3>Noch keine Abende eingetragen</h3>Haltet nach dem Hauskreis fest, was ihr gelesen habt und was ihr mitnehmt.<br><button type="button" class="prim" data-a="tnew">Ersten Abend eintragen</button></div>';
+    return}
+  const t=today();
+  $('#list').innerHTML=list.map(i=>{
+    const stelle=[i.von,i.bis].filter(Boolean).join(' – ');
+    const long=String(i.zusammenfassung||'').length>380&&!open.has(i.id);
+    const d=parseD(i.datum),diff=d?Math.round((d.getTime()-day(Date.now()))/864e5):null;
+    const badge=i.datum===t?'heute':diff===-1?'gestern':'';
+    const v=who(i.geraet,i.autorName);
+    return `<article class="card" data-k="treffen" data-id="${esc(i.id)}">
+      <div class="head"><div class="date">${esc(longD(i.datum))}${badge?`<span class="badge">${badge}</span>`:''}</div><button type="button" class="icon" data-a="tedit" aria-label="Abend bearbeiten">${ICON.edit}</button></div>
+      <h3>${stelle?esc(stelle):'Ohne Bibelstelle'}</h3>
+      ${i.zusammenfassung?`<div class="lbl">Zusammenfassung</div><p class="txt${long?' clamp':''}">${esc(i.zusammenfassung)}</p>${long?'<button type="button" class="link" data-a="more">Weiterlesen</button>':''}`:''}
+      ${i.alltag?`<div class="use"><strong>Für den Alltag</strong><p>${esc(i.alltag)}</p></div>`:''}
+      <div class="foot"><span class="meta">${v?'Geschrieben von '+esc(v):''}</span><button type="button" class="link" data-a="copy">Text kopieren</button></div>
+    </article>`}).join('');
+}
+
+function openSheet(mode,id){
+  const k=mode.startsWith('t')?'treffen':'anliegen',it=data[k].find(i=>i.id===id)||{};
+  sheet={mode,id,k,sure:false};
+  const acts=(lbl,canDel)=>`<div class="sacts">${canDel?'<button type="button" class="link danger" data-s="del">Löschen</button>':''}<span class="sp"></span><button type="button" data-s="close">Abbrechen</button><button type="submit" class="prim">${lbl}</button></div>`;
+  let h;
+  if(mode==='erh'){
+    h=`<h2>${it.erledigt?'Erhörung bearbeiten':'Gebet erhört?'}</h2><p class="sub">${esc(it.fuer)}</p>
+      <label for="sAns">Wie hat Gott geantwortet? <span class="hint">(freiwillig)</span></label>
+      <textarea id="sAns" maxlength="1500" placeholder="Erzähl kurz, was passiert ist …">${esc(it.erhoerung||'')}</textarea>
+      <div class="sacts">${it.erledigt?'<button type="button" class="link" data-s="reopen">Wieder auf offen setzen</button>':''}<span class="sp"></span>
+      <button type="button" data-s="close">Abbrechen</button><button type="submit" class="prim">${it.erledigt?'Speichern':ICON.check+'Abhaken'}</button></div>`;
+  }else if(k==='anliegen'){
+    h=`<h2>${id?'Anliegen bearbeiten':'Neues Anliegen'}</h2>
+      <label for="sFuer">Für wen oder worum geht es?</label>
+      <input id="sFuer" maxlength="80" required value="${esc(it.fuer||'')}" placeholder="z. B. Oma Ruth, Prüfung, neue Arbeit">
+      <label for="sText">Was sollen wir beten?</label>
+      <textarea id="sText" maxlength="1500" required placeholder="Beschreib kurz das Anliegen …">${esc(it.text||'')}</textarea>
+      ${acts(id?'Speichern':'Eintragen',!!id)}`;
+  }else{
+    h=`<h2>${id?'Abend bearbeiten':'Hauskreis-Abend eintragen'}</h2>
+      <label for="tDatum">Datum</label><input id="tDatum" type="date" required value="${esc(it.datum||today())}">
+      <div class="two"><div><label for="tVon">Gelesen von</label><input id="tVon" maxlength="40" value="${esc(it.von||'')}" placeholder="Rut 1,1"></div>
+      <div><label for="tBis">bis</label><input id="tBis" maxlength="40" value="${esc(it.bis||'')}" placeholder="Rut 1,22"></div></div>
+      <label for="tSum">Zusammenfassung</label>
+      <textarea id="tSum" maxlength="5000" placeholder="Worum ging es? Was haben wir besprochen?">${esc(it.zusammenfassung||'')}</textarea>
+      <label for="tUse">Für den Alltag <span class="hint">– was setzen wir konkret um?</span></label>
+      <textarea id="tUse" maxlength="2000" placeholder="z. B. Diese Woche jeden Morgen 5 Minuten für jemanden aus dem Kreis beten.">${esc(it.alltag||'')}</textarea>
+      ${acts(id?'Speichern':'Eintragen',!!id)}`;
+  }
+  $('#sForm').innerHTML=h;$('#sheet').hidden=false;document.body.style.overflow='hidden';
+  setTimeout(()=>{const f=$('#sForm').querySelector(k==='treffen'?'#tVon':'input,textarea');f&&f.focus()},60);
+}
+function closeSheet(){sheet=null;$('#sheet').hidden=true;document.body.style.overflow=''}
+const takeName=()=>name;
+
+$('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet)closeSheet()});
+$('#sForm').addEventListener('click',async e=>{
+  const b=e.target.closest('button[data-s]');if(!b||!sheet)return;
+  const s=b.dataset.s,{id,k}=sheet;
+  if(s==='close')closeSheet();
+  else if(s==='reopen'){closeSheet();if(await save('anliegen',id,{erledigt:false,erledigtAm:0,abgehaktName:'',abgehaktGeraet:''}))toast('Wieder unter „Offen“.')}
+  else if(s==='del'){
+    if(!sheet.sure){sheet.sure=true;b.classList.add('sure');b.textContent='Wirklich löschen?';return}
+    closeSheet();await del(k,id);
+  }
+});
+$('#sForm').addEventListener('submit',async e=>{
+  e.preventDefault();if(!sheet)return;
+  const {mode,id,k}=sheet,it=data[k].find(i=>i.id===id)||{};
+  const btn=$('#sForm').querySelector('button[type=submit]');btn.disabled=true;
+  let ok=false,msg='Gespeichert.';
+  if(mode==='erh'){
+    const p={erledigt:true,erhoerung:$('#sAns').value.trim()};
+    if(!it.erledigt){p.erledigtAm=Date.now();p.abgehaktName=takeName();p.abgehaktGeraet=me;msg='Abgehakt – Gott sei Dank! Jetzt unter „Erhört“.'}
+    ok=await save('anliegen',id,p);
+  }else if(k==='anliegen'){
+    const fuer=$('#sFuer').value.trim(),text=$('#sText').value.trim();
+    if(!fuer||!text){btn.disabled=false;return}
+    if(id)ok=await save(k,id,{fuer,text});
+    else{ok=await save(k,newId(),{fuer,text,autorName:takeName(),geraet:me,erstellt:Date.now(),erledigt:false,erledigtAm:0,erhoerung:'',beter:[]});msg='Eingetragen. Alle können jetzt mitbeten.';if(ok){tab='offen';render()}}
+  }else{
+    const o={datum:$('#tDatum').value||today(),von:$('#tVon').value.trim(),bis:$('#tBis').value.trim(),zusammenfassung:$('#tSum').value.trim(),alltag:$('#tUse').value.trim()};
+    if(!o.von&&!o.zusammenfassung&&!o.alltag){btn.disabled=false;toast('Bitte mindestens Bibelstelle oder Zusammenfassung ausfüllen.');return}
+    if(id)ok=await save(k,id,o);
+    else{ok=await save(k,newId(),{...o,autorName:takeName(),geraet:me,erstellt:Date.now()});msg='Abend eingetragen.'}
+  }
+  btn.disabled=false;
+  if(ok){closeSheet();toast(msg)}
+});
+
+function setView(v){view=v;try{history.replaceState(null,'',v==='abende'?'#abende':'#gebet')}catch(e){}$('#q').value='';render();window.scrollTo({top:0})}
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.v)));
+window.addEventListener('hashchange',()=>{const v=location.hash==='#abende'?'abende':'gebet';if(v!==view){view=v;render()}});
+document.querySelectorAll('#chips button').forEach(b=>b.addEventListener('click',()=>{tab=b.dataset.t;render()}));
+$('#q').addEventListener('input',render);
+$('#fab').addEventListener('click',()=>openSheet(view==='gebet'?'new':'tnew'));
+
+$('#list').addEventListener('click',async e=>{
+  const b=e.target.closest('button[data-a]');if(!b)return;
+  const a=b.dataset.a;
+  if(a==='new'||a==='tnew')return openSheet(a);
+  const c=b.closest('.card'),k=c.dataset.k,id=c.dataset.id,it=data[k].find(i=>i.id===id);if(!it)return;
+  if(a==='edit'||a==='tedit'||a==='erh')openSheet(a,id);
+  else if(a==='more'){open.add(id);render()}
+  else if(a==='copy'){
+    const txt=[longD(it.datum),[it.von,it.bis].filter(Boolean).join(' – '),it.zusammenfassung?'\nZusammenfassung:\n'+it.zusammenfassung:'',it.alltag?'\nFür den Alltag:\n'+it.alltag:''].filter(Boolean).join('\n');
+    try{await navigator.clipboard.writeText(txt);toast('Kopiert – z. B. für die WhatsApp-Gruppe.')}catch(err){toast('Kopieren ging nicht.')}
+  }
+  else if(a==='pray'){const was=(it.beter||[]).includes(me);if(await save('anliegen',id,{},{pray:me})&&!was)toast('Danke, dass du mitbetest.')}
+});
+
+render();$('#meName').textContent=name;
+if(!name||!pin)showWelcome();else load();
+const idle=()=>$('#welcome').hidden&&!!pin;
+setInterval(()=>{if(document.visibilityState==='visible'&&!sheet&&idle())load()},15000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&idle())load()});
+}
+</script>
+</body>
+</html>
