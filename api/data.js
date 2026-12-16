@@ -20,6 +20,7 @@ function clean(patch) {
     if (key === 'id' || !/^[a-zA-Z]{1,30}$/.test(key)) continue;
     if (typeof v === 'string') out[key] = v.slice(0, 6000);
     else if (typeof v === 'number' || typeof v === 'boolean') out[key] = v;
+    else if (Array.isArray(v) && key === 'anhaenge') out[key] = v.filter(x => x && typeof x === 'object' && typeof x.url === 'string' && /^https:\/\/[a-z0-9.-]+\.blob\.vercel-storage\.com\//.test(x.url)).slice(0, 40).map(x => ({ url: x.url.slice(0, 500), name: String(x.name || '').slice(0, 80), type: String(x.type || '').slice(0, 120), size: Number(x.size) || 0 }));
     else if (Array.isArray(v)) out[key] = v.filter(x => typeof x === 'string').slice(0, 200).map(x => x.slice(0, 64));
   }
   return out;
